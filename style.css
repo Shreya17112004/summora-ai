@@ -3311,4 +3311,23 @@ section.main {
         margin: 16px 0;
         border-color: rgba(202, 231, 138, 0.13);
     }
+
+    section[data-testid="stSidebar"] [data-testid="stExpander"] {
+        margin: 5px 0;
+        border: 1px solid rgba(202, 231, 138, 0.13);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.025);
+    }
+
+    section[data-testid="stSidebar"] [data-testid="stExpander"] summary {
+        color: #E6EBD9;
+        font-size: 14px;
+        font-weight: 650;
+    }
+
+    section[data-testid="stSidebar"] [data-testid="stExpander"] [data-testid="stMarkdownContainer"] p {
+        color: #B8C0AA;
+        font-size: 13px;
+        line-height: 1.55;
+    }
 }

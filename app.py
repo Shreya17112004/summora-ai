@@ -237,15 +237,28 @@ with st.sidebar:
     st.button("ⓘ  About Summora", key="drawer_about", use_container_width=True,
               on_click=set_active_page, args=("About Summora",))
     st.divider()
-    st.caption("CHOOSE A SOURCE")
-    for mode, icon in [
-        ("Text", "📝"), ("Document", "📄"), ("Article", "📰"),
-        ("YouTube", "▶️"), ("Video", "🎬"), ("Audio", "🎧"),
-    ]:
-        st.button(
-            f"{icon}  {mode}", key=f"drawer_mode_{mode.lower()}",
-            type="primary" if st.session_state.summary_input_mode == mode else "secondary",
-            use_container_width=True, on_click=open_sidebar_input_mode, args=(mode,),
+    with st.expander("Features", expanded=False):
+        st.caption("CHOOSE WHAT TO SUMMARIZE")
+        for mode, icon in [
+            ("Text", "📝"), ("Document", "📄"), ("Article", "📰"),
+            ("YouTube", "▶️"), ("Video", "🎬"), ("Audio", "🎧"),
+        ]:
+            st.button(
+                f"{icon}  {mode}", key=f"drawer_mode_{mode.lower()}",
+                type="primary" if st.session_state.summary_input_mode == mode else "secondary",
+                use_container_width=True, on_click=open_sidebar_input_mode, args=(mode,),
+            )
+    with st.expander("Solutions", expanded=False):
+        st.markdown(
+            "**For Students**  \nStudy smarter with AI-powered notes.\n\n"
+            "**For Self-Learners**  \nLearn anything on your own terms.\n\n"
+            "**For Educators**  \nBuild study materials from lessons.\n\n"
+            "**For Professionals**  \nTurn work content into useful insights."
+        )
+    with st.expander("Resources", expanded=False):
+        st.markdown(
+            "Choose a source, set the summary depth and language, then generate your notes.\n\n"
+            "**Supported documents:** PDF, DOCX, PPTX, TXT, and Markdown."
         )
 
 with st.container(key="site_navbar"):
