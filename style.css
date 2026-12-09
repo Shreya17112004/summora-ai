@@ -3027,3 +3027,195 @@ section.main {
     color: #FFFFFF !important;
     box-shadow: 0 5px 17px rgba(111, 77, 220, 0.25);
 }
+
+/* Phone layout refinements */
+@media (max-width: 640px) {
+    .block-container {
+        padding: 0.7rem 0.85rem 2rem;
+    }
+
+    .st-key-site_navbar {
+        margin: 0 0 18px;
+        padding: 8px 10px;
+        border-radius: 15px;
+    }
+
+    .st-key-site_navbar > div > div[data-testid="stHorizontalBlock"] {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 6px 8px;
+    }
+
+    .st-key-site_navbar > div > div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {
+        width: auto !important;
+        min-width: 0 !important;
+        flex: initial !important;
+    }
+
+    .st-key-site_navbar > div > div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .st-key-site_navbar > div > div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(2) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .st-key-site_navbar > div > div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(n+3):nth-child(-n+6) {
+        display: none !important;
+    }
+
+    .st-key-site_navbar > div > div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(7) {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+
+    .site-brand {
+        min-height: 36px;
+        font-size: 19px;
+    }
+
+    .st-key-site_navbar [data-testid="stPopover"] > button,
+    .st-key-site_navbar .stButton > button {
+        min-height: 40px;
+        font-size: 12px;
+    }
+
+    .st-key-site_navbar .stButton > button[kind="primary"],
+    .st-key-site_navbar .stButton > button[data-testid="stBaseButton-primary"] {
+        padding: 0 12px;
+        white-space: nowrap;
+    }
+
+    .hero-section {
+        margin: 8px 0 22px;
+        padding: 30px 20px 18px;
+        border-radius: 20px;
+    }
+
+    .hero-eyebrow {
+        margin-bottom: 18px;
+        padding: 8px 11px;
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero-section .main-title {
+        font-size: clamp(42px, 12vw, 58px);
+        line-height: 1.02;
+        letter-spacing: -2.6px;
+    }
+
+    .hero-description {
+        margin: 16px auto 18px;
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .hero-tags {
+        justify-content: center;
+        gap: 7px;
+        font-size: 10px;
+    }
+
+    .hero-visual {
+        min-height: 205px;
+        margin-top: 0;
+        transform: scale(0.9);
+        transform-origin: center top;
+    }
+
+    .tool-kicker {
+        margin: 20px auto 12px;
+        font-size: 9px;
+        letter-spacing: 1px;
+        text-align: center;
+    }
+
+    .st-key-source_mode_switch > div > div[data-testid="stHorizontalBlock"] {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .st-key-source_mode_switch > div > div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {
+        width: auto !important;
+        min-width: 0 !important;
+        flex: initial !important;
+    }
+
+    .st-key-source_mode_switch .stButton > button {
+        min-height: 46px;
+        padding: 0 5px;
+        border-radius: 11px !important;
+        font-size: 12px;
+    }
+
+    .workflow-section {
+        margin: 24px auto 26px;
+        padding: 0 2px;
+    }
+
+    .workflow-heading h2 {
+        font-size: 23px;
+        line-height: 1.2;
+    }
+
+    .workflow-heading p,
+    .workflow-steps p {
+        font-size: 13px;
+    }
+
+    .workflow-steps li {
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 8px;
+        padding: 13px 0;
+    }
+
+    [data-testid="stForm"] {
+        padding: 20px 16px;
+        border-radius: 18px;
+    }
+
+    [data-testid="stForm"] h3 {
+        font-size: 20px;
+    }
+
+    .stTextArea textarea,
+    .stTextInput input {
+        font-size: 16px;
+    }
+
+    .stFormSubmitButton > button {
+        min-height: 50px;
+        font-size: 14px;
+    }
+
+    .notes-header {
+        padding: 22px 18px;
+    }
+
+    .notes-header h2 {
+        font-size: 25px;
+    }
+
+    [data-testid="stTabs"] [data-baseweb="tab-list"] {
+        gap: 2px;
+        overflow-x: auto;
+    }
+
+    [data-testid="stTabs"] [data-baseweb="tab"] {
+        min-width: max-content;
+        padding: 0 9px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .block-container { padding-right: 0.65rem; padding-left: 0.65rem; }
+    .hero-section { padding-right: 15px; padding-left: 15px; }
+    .hero-section .main-title { font-size: 40px; }
+    .hero-visual { transform: scale(0.82); margin-bottom: -28px; }
+}
