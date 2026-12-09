@@ -100,6 +100,11 @@ def set_summary_input_mode(mode):
     st.session_state.summary_input_mode = mode
 
 
+def open_sidebar_input_mode(mode):
+    st.session_state.active_page = "New Summary"
+    st.session_state.summary_input_mode = mode
+
+
 # ==========================================
 # HTML RENDER HELPER
 # ==========================================
@@ -219,6 +224,29 @@ def get_transcript(video_id):
             f"Transcript extraction failed: {str(e)}"
         )
 
+
+# The native Streamlit sidebar becomes the phone navigation drawer. It starts
+# collapsed and is opened with Streamlit's menu button in the page header.
+with st.sidebar:
+    render_html('<div class="mobile-drawer-brand"><span>✦</span> Summora<span>.</span></div>')
+    st.caption("NAVIGATION")
+    st.button("✦  New Summary", key="drawer_new_summary", use_container_width=True,
+              on_click=set_active_page, args=("New Summary",))
+    st.button("▤  My Notes", key="drawer_my_notes", use_container_width=True,
+              on_click=set_active_page, args=("My Summary",))
+    st.button("ⓘ  About Summora", key="drawer_about", use_container_width=True,
+              on_click=set_active_page, args=("About Summora",))
+    st.divider()
+    st.caption("CHOOSE A SOURCE")
+    for mode, icon in [
+        ("Text", "📝"), ("Document", "📄"), ("Article", "📰"),
+        ("YouTube", "▶️"), ("Video", "🎬"), ("Audio", "🎧"),
+    ]:
+        st.button(
+            f"{icon}  {mode}", key=f"drawer_mode_{mode.lower()}",
+            type="primary" if st.session_state.summary_input_mode == mode else "secondary",
+            use_container_width=True, on_click=open_sidebar_input_mode, args=(mode,),
+        )
 
 with st.container(key="site_navbar"):
     nav_cols = st.columns([1.65, 1.15, 1.15, 1.15, 0.7, 0.7, 1.15], vertical_alignment="center", gap="small")
