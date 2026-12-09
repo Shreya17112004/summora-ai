@@ -1,0 +1,13 @@
+.env
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.streamlit/secrets.toml
+assets_old/
+modules_old/
+piss/
+summora.zip
+test_groq.py
+test_summarizer.py
+test_youtube.py

@@ -1,0 +1,107 @@
+/* Global Styling */
+
+.stApp {
+    background-color: #F8F9FC;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Hide Streamlit Branding */
+
+#MainMenu {
+    visibility: hidden;
+}
+
+footer {
+    visibility: hidden;
+}
+
+header {
+    visibility: hidden;
+}
+
+/* Main Container */
+
+.block-container {
+    max-width: 1100px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* Main Heading */
+
+.main-title {
+    font-size: 48px;
+    font-weight: 800;
+    color: #17172B;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #635BFF, #A78BFA);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    text-align: center;
+    color: #77778A;
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+/* Feature Cards */
+
+.feature-card {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #EEEEF5;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    color: #17172B;
+    font-size: 21px;
+}
+
+.feature-card p {
+    color: #77778A;
+    font-size: 14px;
+}
+
+/* Buttons */
+
+.stButton > button {
+    background: #635BFF;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.stButton > button:hover {
+    background: #5046E5;
+    color: white;
+    border: none;
+}
+
+/* Input Fields */
+
+.stTextInput input {
+    border-radius: 10px;
+    border: 1px solid #E2E2EF;
+    padding: 12px;
+}
+
+/* Footer */
+
+.custom-footer {
+    text-align: center;
+    color: #9999AA;
+    font-size: 13px;
+    padding: 30px;
+}

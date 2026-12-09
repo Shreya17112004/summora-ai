@@ -1,0 +1,7 @@
+streamlit
+groq
+python-dotenv
+youtube-transcript-api
+requests
+beautifulsoup4
+pymupdf
